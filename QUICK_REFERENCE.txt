@@ -1,0 +1,255 @@
+# 🎯 Selenium Automation - Quick Reference Card
+
+## 🚀 Setup (5 Minutes)
+
+```bash
+# 1. Download ChromeDriver
+# https://chromedriver.chromium.org/
+
+# 2. Update credentials in UserManagement.java
+# Lines 91-93: email, password, otp
+
+# 3. Build
+mvn clean install
+
+# 4. Run tests
+mvn clean test
+
+# 5. View report
+# Open: target/surefire-reports/index.html
+```
+
+---
+
+## 📋 11 Test Methods
+
+| # | Test | Command |
+|---|------|---------|
+| 1 | Login Page Elements | `mvn test -Dtest=UserManagement#testLoginPageElements` |
+| 2 | Valid Login | `mvn test -Dtest=UserManagement#testValidLogin` |
+| 3 | Remember Me | `mvn test -Dtest=UserManagement#testLoginWithRememberMe` |
+| 4 | Invalid Attempt | `mvn test -Dtest=UserManagement#testInvalidLoginAttempt` |
+| 5 | Empty Fields | `mvn test -Dtest=UserManagement#testEmptyFieldValidation` |
+| 6 | Forgot Password | `mvn test -Dtest=UserManagement#testForgotPasswordLink` |
+| 7 | OTP Page | `mvn test -Dtest=UserManagement#testOTPPageElements` |
+| 8 | OTP Success | `mvn test -Dtest=UserManagement#testOTPVerificationSuccess` |
+| 9 | OTP Invalid | `mvn test -Dtest=UserManagement#testOTPVerificationInvalid` |
+| 10 | OTP Resend | `mvn test -Dtest=UserManagement#testOTPResendCode` |
+| 11 | OTP Change Email | `mvn test -Dtest=UserManagement#testOTPChangeEmail` |
+
+---
+
+## 🔧 Helper Methods
+
+### Use in Your Tests
+
+```java
+// Login
+performLogin("email", "password");
+completeLoginWithOTP("email", "password", "otp");
+
+// OTP
+enterOTP("123456");
+clickVerifyButton();
+clickResendCodeLink();
+clickChangeEmailLink();
+
+// Check
+isOTPPageDisplayed();
+getOTPTimerValue();
+getEmailOnOTPPage();
+getCurrentURL();
+isElementVisible(By.xpath("..."));
+```
+
+---
+
+## 📁 Key Files
+
+| File | Purpose |
+|------|---------|
+| **UserManagement.java** | Main tests (11 methods) |
+| **OTPMailHelper.java** | Email OTP retrieval |
+| **LoginAutomationExample.java** | Example patterns |
+| **README.md** | Start here |
+| **QUICK_START.md** | 5-min guide |
+| **SELENIUM_TEST_GUIDE.md** | Full docs |
+
+---
+
+## 💡 OTP Options
+
+### Option 1: Manual (Simple)
+```
+Login → Check email → Copy OTP → Update test → Run
+```
+
+### Option 2: Auto (Advanced)
+```java
+OTPMailHelper helper = new OTPMailHelper("email@gmail.com", "password");
+String otp = helper.getOTPWithRetry(5, 2000);
+enterOTP(otp);
+clickVerifyButton();
+```
+
+---
+
+## ⚡ Common Commands
+
+```bash
+# Run all
+mvn clean test
+
+# Run one test
+mvn test -Dtest=UserManagement#testValidLogin
+
+# Run OTP tests
+mvn test -Dtest=UserManagement#testOTP*
+
+# Run TestNG config
+mvn test -Dsuites=testng.xml
+
+# Skip tests
+mvn clean install -DskipTests
+
+# View HTML report
+# target/surefire-reports/index.html
+```
+
+---
+
+## 🐛 Quick Fixes
+
+| Issue | Fix |
+|-------|-----|
+| Chrome driver not found | Download from chromedriver.chromium.org |
+| Element not found | Use DevTools (F12) to find correct XPath |
+| Timeout | Increase WAIT_TIMEOUT in UserManagement.java |
+| OTP fails | Ensure OTP not expired (5-10 min limit) |
+| Gmail OTP | Use App Password, not regular password |
+
+---
+
+## ✅ Before Running Tests
+
+- [ ] Downloaded ChromeDriver
+- [ ] Placed in project root
+- [ ] Updated email in test (line 91)
+- [ ] Updated password in test (line 92)
+- [ ] Have OTP ready (from email)
+- [ ] Internet connection working
+- [ ] Chrome browser installed
+
+---
+
+## 📚 Documentation
+
+Start with: **README.md** or **QUICK_START.md**
+
+For advanced: **SELENIUM_TEST_GUIDE.md** (500+ lines)
+
+For visual: **VISUAL_FLOW_GUIDE.md**
+
+---
+
+## 🎯 Test Execution Order
+
+Tests run in priority order (1-11):
+
+```
+1. testLoginPageElements (Verify UI)
+   ↓
+2. testValidLogin (Main test) ⭐
+   ↓
+3. testLoginWithRememberMe
+   ↓
+4. testInvalidLoginAttempt
+   ↓
+5. testEmptyFieldValidation
+   ↓
+... (6-11 remaining tests)
+```
+
+Each test is independent and can run separately.
+
+---
+
+## 💾 File Locations
+
+```
+Your Project Root (demo/)
+├── src/test/java/com/example/demo/
+│   ├── UserManagement.java          ← Main tests
+│   ├── OTPMailHelper.java
+│   └── LoginAutomationExample.java
+├── README.md                         ← Start here
+├── QUICK_START.md
+├── SELENIUM_TEST_GUIDE.md
+├── VISUAL_FLOW_GUIDE.md
+└── target/surefire-reports/
+    └── index.html                    ← Test results
+```
+
+---
+
+## 🎓 Learning Path
+
+**Beginners:** README.md → QUICK_START.md → Run first test
+
+**Intermediate:** Add VISUAL_FLOW_GUIDE.md → Review code
+
+**Advanced:** SELENIUM_TEST_GUIDE.md → LoginAutomationExample.java
+
+---
+
+## 📞 Support
+
+**Q: How do I run a single test?**
+```bash
+mvn test -Dtest=UserManagement#testValidLogin
+```
+
+**Q: How do I get OTP automatically?**
+→ Use OTPMailHelper class (see SELENIUM_TEST_GUIDE.md)
+
+**Q: How do I customize tests?**
+→ Edit UserManagement.java → Add your tests → Run
+
+**Q: Where are test results?**
+→ target/surefire-reports/index.html (HTML report)
+
+**Q: What if tests fail?**
+→ Check error message → See SELENIUM_TEST_GUIDE.md troubleshooting
+
+---
+
+## ✨ What You Have
+
+✅ 11 production-ready test methods
+✅ 13+ reusable helper methods
+✅ 2 OTP retrieval options (manual + auto)
+✅ Complete documentation (1000+ lines)
+✅ Example test patterns
+✅ TestNG configuration
+✅ Maven setup
+✅ Error handling
+✅ Detailed logging
+✅ Test reports
+
+---
+
+## 🚀 You're Ready!
+
+1. Download ChromeDriver
+2. Update credentials
+3. Run: `mvn clean test`
+4. View: target/surefire-reports/index.html
+
+**Happy Testing!** 🎉
+
+---
+
+**Print or bookmark this card for quick reference!**
+
+Date: April 9, 2026 | Status: ✅ Ready | Framework: Selenium 4.35.0 + TestNG 7.11.0
+
